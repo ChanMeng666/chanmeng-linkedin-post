@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-11
+
+### Changed
+- Step 2: her own products ride a general topic as the worked example (one paragraph, one picture,
+  link at the end); a post about the product itself is kept for real news.
+
 ## [2.4.0] - 2026-11-04
 
 ### Added

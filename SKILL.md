@@ -91,6 +91,15 @@ there are two posts; pick one and offer Chan the other for later.
 Then choose the register from `voice.md`: **Story** when the material is a moment, **Operator**
 when it is a claim with evidence. Recaps use a Story spine with Operator facts.
 
+**Her own products ride the topic; they are rarely the topic.** Posts about general questions her
+audience already follows (getting a model to keep numbers right, agents in the editor, checking
+what an agent made) reach far more people than posts about one of her products. When a product of
+hers is a real, relevant example, it goes in as the worked example: one paragraph and one picture
+of real output, with the link at the end (LinkedIn: in the first comment if she prefers). The spine
+stays the general question. A post whose subject is the product is kept for real news: a release
+people asked for, someone else's work built on it, a number worth reporting. If the product does
+not genuinely answer the topic, leave it out; never wedge it in.
+
 ### Step 3 — Draft, one platform at a time
 
 1. **Draft the first platform** using its shape from `platforms.md` and the register from

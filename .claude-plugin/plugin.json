@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "chanmeng-linkedin-post",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Claude Code skill: turns an idea into on-brand LinkedIn and X posts (story, idea, take, recap), gives every post a visual — Mermaid, HTML-rendered, or a hand-drawn brand-monkey illustration — and hands back one markdown file. Never opens LinkedIn or X; you post.",
   "author": {
     "name": "Chan Meng",
