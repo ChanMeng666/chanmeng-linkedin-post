@@ -9,6 +9,21 @@ Take one of Chan's ideas and turn it into a post that is credible to specialists
 anyone who follows her, and worth reading to the end. Write it for LinkedIn, for X, or for both,
 and hand it back as **one markdown file** she can copy from.
 
+## Evidence for public claims
+
+For a post based on influence research, work from a verified public source
+or an approved brief. Check the project, date, attribution and the narrow
+claim the source supports. A directory entry supports a listing. Call it a
+recommendation only when the editor actually recommends it. Downloads do not
+count unique users. A team achievement needs an explicit personal role.
+
+For Chan's own material, use the sibling `ChanMeng666/docs/STATE.md` and
+`data/profile/` if available. Profile copy, the marketing calendar and interaction
+history have separate owners. Leave them unchanged when drafting. Never import
+owner-only research, non-public video links, meeting transcripts, DMs or draft
+receipts into prompts, examples or generated assets. If a public claim cannot
+be supported, omit it or flag the missing evidence to the owner.
+
 ## Hard boundary: you never drive a browser
 
 **This skill has no browser step.** Do not call `claude-in-chrome`, Playwright-as-automation,
