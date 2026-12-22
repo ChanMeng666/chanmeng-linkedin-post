@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `scripts/cloud-setup.sh` prepares a cloud session (Ubuntu): `npm ci`, Playwright's Chromium,
+  ffmpeg, and the monkey skill cloned next to this repo with its Python packages. AGENTS.md gains
+  a "Cloud sessions" section: repos to attach, setup, the env var name, what stays owner-gated.
+
 ## [2.6.0] - 2026-12-22
 
 The visuals move to Chan Meng's current brand, **Atelier v3** (`ChanMeng666/data/brand.yaml`

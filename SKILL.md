@@ -204,7 +204,8 @@ Then, in chat: the file path, the counts, the visual route in one line, and any 
   warns; re-render online before handing a visual over.
 - Video (`render-video.mjs`) also needs `ffmpeg` on PATH; the script exits 2 without it.
 - The monkey route (`render-monkey.mjs`) needs the `chanmeng-monkey-illustrations` skill installed
-  (`~/.claude/skills/`, or `CHAN_MONKEY_SKILL`), Python 3 with `openai pillow numpy`, and
+  (`~/.claude/skills/`, a plugin install, a clone at `../chanmeng-monkey-illustrations`, or
+  `CHAN_MONKEY_SKILL`), Python 3 with `openai pillow numpy`, and
   `OPENAI_API_KEY` in the environment or a `.env` here or in that skill's folder. It is the only
   route that uses an image model or an API key; it exits 2 when any of these is missing.
 
