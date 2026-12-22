@@ -1,7 +1,8 @@
 %% Example of content that belongs in Mermaid (references/visuals.md §2): a loop.
 %% The arrow going back from review to the brief is the point; take it away and the
 %% meaning is gone. Six nodes, short labels, one accent.
-%% No `--- config ---` block: the brand theme is applied by scripts/render-mermaid.mjs.
+%% No `--- config ---` block: the brand theme is applied by scripts/render-mermaid.mjs,
+%% which also fills in the var(--…) brand tokens below from templates/tokens.css.
 flowchart TB
     GOAL["Set the goal"]:::ink --> DONE["Define 'done'"]
     DONE --> DRAFT["Model drafts"]
@@ -10,7 +11,7 @@ flowchart TB
     BRIEF --> DRAFT
     REVIEW -- "meets 'done'" --> SHIP["Ship"]:::ink
 
-    classDef accent  fill:#FC5000,stroke:#070607,color:#fff;
-    classDef ink     fill:#070607,stroke:#070607,color:#fff;
-    classDef glare   fill:#F5F28E,stroke:#070607,color:#070607;
-    classDef surface fill:#F7F6F2,stroke:#070607,color:#070607;
+    classDef accent  fill:var(--color-accent-primary),stroke:var(--color-ink-primary),color:var(--color-on-accent);
+    classDef ink     fill:var(--color-surface-ink),stroke:var(--color-ink-primary),color:var(--color-on-ink);
+    classDef tag     fill:var(--color-surface-tag),stroke:var(--color-ink-primary),color:var(--color-ink-primary);
+    classDef surface fill:var(--color-canvas-surface),stroke:var(--color-ink-primary),color:var(--color-ink-primary);

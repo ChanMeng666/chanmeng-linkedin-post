@@ -2,95 +2,82 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Chan Meng — LinkedIn Post Card (Caldera)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<title>Chan Meng — LinkedIn Post Card (Atelier)</title>
+<!-- The quote card (render-card.mjs fills the text). A social card in Atelier v3: paper under
+     the drafting grid, a mono eyebrow with its orange tick, the line in Geist Bold, a graphite
+     sub, and one closing-reveal tile (the mark in orange selection handles on oxblood).
+     Tokens and fonts come from brand.css → tokens.css. -->
+<link rel="stylesheet" href="brand.css">
 <style>
-  :root{
-    --basalt:#E2E2DF; --ash:#F7F6F2; --white:#FFFFFF; --ink:#070607;
-    --orange:#FC5000; --violet:#524AE9; --glare:#F5F28E; --muted:#5B5B59;
-  }
-  *,*::before,*::after{ box-sizing:border-box; }
-  html,body{ margin:0; padding:0; background:#aaa; font-family:'DM Sans',sans-serif; -webkit-font-smoothing:antialiased; }
-
   /* Card dimensions are set inline by render-card.mjs (square 1200×1200 or
-     landscape 1200×628). Flat basalt ground, generous padding. */
+     landscape 1200×628). Paper ground, generous padding, flat. */
   .card{
-    position:relative; width:1200px; height:1200px;
-    background:var(--basalt); overflow:hidden;
-    padding:96px; display:flex; flex-direction:column; justify-content:center;
+    position:relative; width:1200px; height:1200px; overflow:hidden; border-radius:0;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),
+                     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:24px 24px;
+    padding:200px 96px 180px; display:flex; flex-direction:column; justify-content:center;
   }
 
-  /* ── Eyebrow: orange square + uppercase label ── */
-  .eyebrow{
-    display:flex; align-items:center; gap:14px;
-    font-weight:700; font-size:24px; letter-spacing:0.16em; text-transform:uppercase;
-    color:var(--ink); margin-bottom:36px; max-width:78%;
-  }
-  .eyebrow .dot{ width:16px; height:16px; background:var(--orange); flex:none; }
+  /* ── Eyebrow: orange tick + Geist Mono caps in graphite ── */
+  .eyebrow{ font-size:22px; margin-bottom:32px; max-width:70%; }
+  .eyebrow .tick{ width:28px; height:4px; }
 
-  /* ── Headline: Anton, mixed case, auto-fit by JS ── */
+  /* ── Headline: Geist Bold, mixed case, tight tracking; auto-fit by render-card.mjs ── */
   .headline{
-    font-family:'Anton',sans-serif; font-weight:400;
-    font-size:104px; line-height:0.96; letter-spacing:0.01em; color:var(--ink);
-    margin:0; max-width:88%;
+    font-family:var(--display); font-weight:700;
+    font-size:96px; line-height:0.97; letter-spacing:-0.035em; color:var(--ink);
+    margin:0; max-width:86%;
   }
-  /* ── Orange accent rule under the headline ── */
-  .rule{ width:120px; height:10px; background:var(--orange); margin:44px 0 0; }
 
-  /* ── Sub / attribution ── */
+  /* ── Sub / attribution: the second voice ── */
   .sub{
-    font-weight:500; font-size:34px; line-height:1.35; color:var(--ink);
+    font-weight:400; font-size:32px; line-height:1.4; letter-spacing:-0.005em; color:var(--graphite);
     margin:36px 0 0; max-width:80%;
   }
 
-  /* ── Footer: logo + name + datestamp pinned bottom-left ── */
+  /* ── Footer: name + datestamp pinned bottom-left, over a hairline ── */
   .footer{
-    position:absolute; left:96px; bottom:84px;
-    display:flex; align-items:center; gap:20px;
+    position:absolute; left:96px; right:96px; bottom:80px;
+    display:flex; flex-direction:column; gap:6px;
+    padding-top:20px; border-top:1px solid var(--hairline);
   }
-  .footer .logo{ width:64px; height:64px; filter:none; }
-  .footer .who{ display:flex; flex-direction:column; }
-  .footer .name{ font-family:'Anton',sans-serif; font-size:30px; letter-spacing:0.02em; color:var(--ink); line-height:1; }
-  .footer .stamp{ font-family:'JetBrains Mono','Consolas',monospace; font-size:16px; color:var(--ink); margin-top:6px; }
+  .footer .name{ font-family:var(--display); font-weight:700; font-size:28px; letter-spacing:-0.02em; line-height:1; }
+  .footer .stamp{ font-family:var(--mono); font-size:17px; letter-spacing:-0.01em; color:var(--graphite); }
 
-  /* ── Right-top color-block composition + pixel accents ── */
-  .block{ position:absolute; }
-  .b-violet{ right:120px; top:0;    width:96px;  height:96px;  background:var(--violet); }
-  .b-ink{    right:0;     top:64px; width:200px; height:200px; background:var(--ink); }
-  .b-orange{ right:150px; top:240px;width:108px; height:108px; background:var(--orange); }
-  .b-glare{  right:40px;  top:288px;width:56px;  height:56px;  background:var(--glare); }
-  .px{ position:absolute; width:18px; height:18px; }
-  .p1{ right:280px; top:96px;  background:var(--ink); }
-  .p2{ right:24px;  top:24px;  background:var(--glare); }
-  .p3{ right:96px;  top:200px; background:var(--violet); }
+  /* ── The closing-reveal tile: the mark on oxblood inside orange selection handles ── */
+  .seal{ position:absolute; right:96px; top:96px; width:168px; height:168px;
+    background:var(--oxblood); border-radius:var(--radius-card-sm);
+    display:flex; align-items:center; justify-content:center; }
+  .seal img{ width:96px; height:auto; }
+  .seal i{ position:absolute; width:10px; height:10px; background:var(--orange); }
+  .seal i:nth-of-type(1){ left:-15px;  top:-15px; }
+  .seal i:nth-of-type(2){ right:-15px; top:-15px; }
+  .seal i:nth-of-type(3){ right:-15px; bottom:-15px; }
+  .seal i:nth-of-type(4){ left:-15px;  bottom:-15px; }
+  .card.landscape .seal{ right:64px; top:64px; width:120px; height:120px; }
+  .card.landscape .seal img{ width:68px; }
+  .card.landscape .footer{ left:64px; right:64px; bottom:52px; }
 </style>
 </head>
 <body>
 
 <div class="card" id="card" data-out="post-card.png">
-  <div class="eyebrow" id="eyebrow"><span class="dot"></span><span id="eyebrow-text">EVENT RECAP</span></div>
+  <div class="eyebrow" id="eyebrow"><span class="tick"></span><span id="eyebrow-text">Event recap</span></div>
   <h1 class="headline" id="headline">Headline goes here</h1>
-  <div class="rule"></div>
   <p class="sub" id="sub">Subtitle / attribution goes here.</p>
 
   <div class="footer">
-    <img class="logo" src="assets/chan-monkey-logo-black.svg" alt="">
-    <div class="who">
-      <span class="name" id="who-name">Chan Meng</span>
-      <span class="stamp" id="who-stamp">chanmeng.org</span>
-    </div>
+    <span class="name" id="who-name">Chan Meng</span>
+    <span class="stamp" id="who-stamp">chanmeng.org</span>
   </div>
 
-  <!-- decorative composition -->
-  <div class="block b-violet"></div>
-  <div class="block b-ink"></div>
-  <div class="block b-orange"></div>
-  <div class="block b-glare"></div>
-  <div class="px p1"></div>
-  <div class="px p2"></div>
-  <div class="px p3"></div>
+  <div class="seal" aria-hidden="true">
+    <img class="logo on-ink" src="assets/chan-monkey-logo-black.svg" alt="">
+    <i></i><i></i><i></i><i></i>
+  </div>
 </div>
 
 </body>

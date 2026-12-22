@@ -38,7 +38,7 @@ Find the row that matches what the post is actually about. Stop at the first mat
 | An idea, a habit, a before/after of a feeling, a story's turn, a take's point: no numbers, no wiring diagram | **Monkey illustration** | §8 |
 | A take on an article | **Monkey illustration**, and the link moves to the first comment (LinkedIn) or a reply (X) — never an image and a preview card together | §8 |
 | An opinion or a story with no structure in it | **Monkey illustration** | §8 |
-| Needs a cover image and the monkey route can't run, or Chan asks for the plate | **HTML · hero** (ink plate with a dither field) | §6 |
+| Needs a cover image and the monkey route can't run, or Chan asks for the plate | **HTML · hero** (oxblood poster plate with a dither field) | §6 |
 
 **Monkey or code?** Code when a reader might check or implement from the image: numbers,
 architecture, more than five parts, exact labels. An image model misspells and miscounts, so
@@ -77,14 +77,17 @@ for one platform (very tall on X, very wide on LinkedIn).
 
 ## Brand rules for anything generated
 
-Full detail in `brand.md`. The motif is the square pixel: no round dots, no halftone, no colour
-gradients, no grain. Basalt ground `#E2E2DF`, never pure white. **One orange `#FC5000`
-accent per visual**, on the element the post is about. Ink `#070607` for text. Violet `#524AE9`
-decorative only, never text. Anton for display, DM Sans for body. Flat: no shadows, no gradients.
+Full detail in `brand.md` (Atelier v3); the values are in `templates/tokens.css`. Paper ground
+`#F8F7F2` under a faint drafting grid, never pure white. Soft panel cards `#F1F1EE`, no outlines.
+Ink `#030303` for text, graphite `#6B6B6B` as the second voice. **One orange `#FC5000` accent per
+visual**, on the element the post is about: a fill, a rule, or a large headline, never small text;
+the label on orange is ink. Geist Bold with tight negative tracking for display, Geist for body,
+Geist Mono for the eyebrow and data. Violet and glare belong to the monkey alone. Flat: no
+shadows, no gradients, no round dots or grain.
 
-The monkey route keeps these rules with its own medium: basalt ground (swapped in after
-generation), hand-drawn ink line, one orange accent, violet only as marks, labels in ink. No
-Anton or DM Sans: its few labels are hand-lettered.
+The monkey route keeps these rules with its own medium: paper ground (swapped in after
+generation), hand-drawn ink line, one orange accent, violet and glare only as the monkey's props
+and marks, labels in ink. No Geist on it: its few labels are hand-lettered.
 
 Words on a visual follow `voice.md` too: plain, short, no slogans. A label is a few words. If a
 box needs a sentence, the content is prose and belongs in the post.
@@ -117,22 +120,22 @@ For structure where the arrows carry meaning.
 
 1. Write `output/<date>-<slug>/diagram.mmd`. Do **not** add a `--- config ---` frontmatter block;
    the brand theme is applied by the render script and frontmatter fights it. For flowcharts, the
-   brand classes:
+   brand classes, written with tokens from `templates/tokens.css` (the script fills them in):
    ```
-   classDef accent  fill:#FC5000,stroke:#070607,color:#fff;   %% the ONE orange node
-   classDef ink     fill:#070607,stroke:#070607,color:#fff;
-   classDef glare   fill:#F5F28E,stroke:#070607,color:#070607;
-   classDef surface fill:#F7F6F2,stroke:#070607,color:#070607;
+   classDef accent  fill:var(--color-accent-primary),stroke:var(--color-ink-primary),color:var(--color-on-accent);   %% the ONE orange node, ink label
+   classDef ink     fill:var(--color-surface-ink),stroke:var(--color-ink-primary),color:var(--color-on-ink);
+   classDef tag     fill:var(--color-surface-tag),stroke:var(--color-ink-primary),color:var(--color-ink-primary);
+   classDef surface fill:var(--color-canvas-surface),stroke:var(--color-ink-primary),color:var(--color-ink-primary);
    ```
    Put `accent` on the single node that carries the post's point. Un-classed nodes already render
-   on-brand.
+   on-brand (panel fill, ink line, Geist 500).
 2. Keep it small: **4 to 9 nodes**, labels of one to four words, edge labels only where the
    relationship isn't obvious. No title node (the post is the title) and no emoji in labels.
 3. Render:
    ```
    node scripts/render-mermaid.mjs output/<date>-<slug>/diagram.mmd
    ```
-   → `diagram.png`, basalt background, 2× scale.
+   → `diagram.png`, paper background, 2× scale, labels in Geist.
 
 `examples/diagram.mmd` is a worked example: a review loop, where the arrow going back is the
 point of the post.
@@ -150,9 +153,9 @@ or when the post is in the Story register and a ruled diagram would feel cold. K
 look for architecture, anything with more than seven nodes, and anything a reader might implement
 from.
 
-Hatched fills make white text hard to read, so in this look **every label stays ink-coloured**:
-don't use the `ink` class, and define the accent as
-`classDef accent fill:#FC5000,stroke:#070607,color:#070607;`. `examples/diagram-hand.mmd` shows it.
+Hatched fills make light text hard to read, so in this look **every label stays ink-coloured**:
+don't use the `ink` class (the `accent` class above already has an ink label).
+`examples/diagram-hand.mmd` shows it.
 
 ## 3. HTML layouts → PNG
 
@@ -168,7 +171,7 @@ Four ready layouts in `templates/visuals/`. Each is a plain HTML file with place
 1. Copy the template to `output/<date>-<slug>/visual.html`. The output folder sits at the same
    depth as `templates/visuals/`, so the stylesheet and logo paths work unchanged.
 2. Replace the text. Move `.is-key` to the row, bar or column the post is about: that is where the
-   one orange (or ink) accent lands. Fill the source line in the footer with where the numbers
+   one accent lands (an orange tile or bar, or the ink column with its orange head). Fill the source line in the footer with where the numbers
    come from, or delete it.
 3. Render once per platform being posted to:
    ```
@@ -192,7 +195,9 @@ node scripts/render-card.mjs output/<date>-<slug>/card.png \
   --sub "<one line of context or attribution>" \
   --size square            # or: landscape
 ```
-The headline auto-fits (104px down to a 40px floor), so a long one renders small. Keep it short.
+The card is paper with the drafting grid: the eyebrow with its orange tick, the line in Geist
+Bold, the sub in graphite, and one tile with the mark in orange selection handles. The headline
+auto-fits (96px down to a 40px floor), so a long one renders small. Keep it short.
 Other flags: `--name`, `--stamp` (default `Chan Meng` / `chanmeng.org`), `--config <json>`. A
 quote from another person needs their name in `--sub` and must be what they actually said.
 
@@ -215,22 +220,24 @@ annotated snippet). Start from the nearest template so the frame, footer and sca
 ```
 
 Size everything in `calc(var(--u) * N)` and not in pixels, so `--size wide` and `--size portrait`
-both work from the one file. `templates/brand.css` has the tokens (`--orange`, `--ink`, `--ash`,
-`--display`, `--body`, `--mono`) and helpers (`.block`, `.b-ink`, `.b-orange`, `.card`, `.mono`).
-Logo: `templates/assets/chan-monkey-logo-black.svg`, never recoloured. Render as in §3.
+both work from the one file. `templates/brand.css` imports `tokens.css` (every `--color-*`,
+`--font-*`, `--radius-*` token) and gives the common ones short names (`--paper`, `--panel`,
+`--ink`, `--graphite`, `--orange`, `--oxblood`, `--display`, `--body`, `--mono`), plus helpers
+(`.block`, `.b-ink`, `.b-orange`, `.b-oxblood`, `.card`, `.tick`, `.mono`). Use them; never type a
+hex value. Logo: `templates/assets/chan-monkey-logo-black.svg`, never recoloured. Render as in §3.
 
 ## 6. Hero: the cover plate
 
 For a post that wants a cover image and has nothing real or structural to show: an announcement,
-a story with no photo, the first post of an X thread. It is the brand's own plate, the same
-vocabulary as the hero and cover on Chan's GitHub README:
+a story with no photo, the first post of an X thread. It is the brand's poster cover, the same
+vocabulary as the share cards on chanmeng.org and the closing plate on Chan's GitHub README:
 
-- an **ink plate** with the claim in the display face, in ash
-- **one orange pixel** as the full stop, the plate's only accent
-- a **dither field**: square pixels in ordered dither, thickening away from the type (to the
-  right in landscape, downward in portrait)
-- a faint ruled **grid** and a **crop mark** in each corner
-- the monkey mark and the name in mono as the signature
+- an **oxblood plate** with the claim in Geist Bold in **signal orange** (large type on oxblood),
+  ending in an orange pixel as the full stop; the title is the plate's one accent
+- a **dither field**: thin orange square pixels in ordered dither, thickening away from the type
+  (to the right in landscape, downward in portrait)
+- an orange **selection handle** in each corner
+- the monkey mark (white) and the name in mono as the signature
 
 Everything is **drawn in code** by `templates/dither.js`. Ordered dither is a function of
 position, so the same file always renders the same pixels. No image model, no API key.
@@ -239,13 +246,14 @@ position, so the same file always renders the same pixels. No image model, no AP
 2. Set the eyebrow and the title. The title is the post's claim in about six words; it is the
    only information on the image, so it has to be worth reading alone. End it with
    `<span class="stop"></span>` and no typed full stop.
-3. Leave the orange alone: the full stop is the one accent, so the eyebrow has no orange square.
+3. Leave the orange alone: the title is the one accent, so the eyebrow has no orange tick.
 4. Render as in §3.
 
 In a bespoke layout, `<canvas class="dither">` fills whatever box CSS gives it (`data-angle` sets
 the direction it thickens, `data-cell` the pixel pitch) and `<canvas class="furniture">` as the
-first child of `.stage` draws the grid and crop marks. Add `plate-ink` to the stage for the ink
-ground, and include `<script src="../../templates/dither.js"></script>` after the stage.
+first child of `.stage` draws the selection handles (and a drafting grid unless `data-grid="0"`).
+Add `plate-deep` to the stage for the oxblood poster, or `plate-ink` for a dark ink plate with
+paper type, and include `<script src="../../templates/dither.js"></script>` after the stage.
 
 A hero carries less than any other route. Prefer a photo, a screenshot or a layout with real
 content whenever one exists.
@@ -335,6 +343,7 @@ If it fails, fix it or drop it and say so. A weak visual is worse than none. Wha
 listed in `post.md` with its path and which platform it is for; Chan attaches it herself.
 
 **If a script dies with `ERR_MODULE_NOT_FOUND`:** `node_modules/` is gitignored and may be absent.
-Run `npm install` and `npx playwright install chromium` from the repo root, then retry.
-`render-mermaid.mjs` falls back to a global `mmdc`, so it can succeed while the HTML routes are
-still broken. Renders load web fonts and can take 10 to 20 seconds each.
+Run `npm install` and `npx playwright install chromium` from the repo root, then retry. Every
+route (HTML, card, Mermaid, video) renders in that one Playwright Chromium. Renders load Geist
+from Google Fonts and can take 10 to 20 seconds each; offline, the type falls back to Inter or
+the system sans, so re-render when back online before handing anything over.

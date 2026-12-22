@@ -1,4 +1,4 @@
-// Render a branded Caldera quote/recap card (HTML → PNG) with Playwright.
+// Render a branded Atelier quote/recap card (HTML → PNG) with Playwright.
 // Mirrors ChanMeng666/scripts/export-linkedin-cards.mjs (2x DPI screenshot).
 //
 // Usage:
@@ -59,7 +59,7 @@ try {
     const card = document.getElementById('card');
     card.style.width = dim.w + 'px';
     card.style.height = dim.h + 'px';
-    if (cfg.size === 'landscape') card.style.padding = '64px';
+    if (cfg.size === 'landscape') { card.style.padding = '64px 64px 150px'; card.classList.add('landscape'); }
 
     document.getElementById('eyebrow-text').textContent = cfg.eyebrow;
     document.getElementById('eyebrow').style.display = cfg.eyebrow ? 'flex' : 'none';

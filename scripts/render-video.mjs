@@ -20,6 +20,7 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { loadTokens } from './lib/tokens.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -66,16 +67,16 @@ if (/\.mmd$/i.test(input)) {
   const r = spawnSync(process.execPath, [path.join(__dirname, 'render-mermaid.mjs'), input, svg,
     ...(args.look ? ['--look', args.look] : [])], { stdio: ['ignore', 'ignore', 'inherit'] });
   if (r.status !== 0) { console.error('Mermaid render failed.'); process.exit(r.status || 1); }
-  // Deliberately not linking brand.css, and dropping the SVG's own web-font import: the label
-  // boxes were measured with the fonts mmdc had, and loading different ones here clips the text.
+  // Not linking brand.css: the SVG carries its own style, whose @import loads Geist, the face
+  // render-mermaid.mjs measured the label boxes in. The page waits for it before the frames.
   const { w: sw, h: sh } = SIZES[size];
   pageFile = path.join(os.tmpdir(), `mm-${process.pid}.html`);
   fs.writeFileSync(pageFile, `<!DOCTYPE html><meta charset="utf-8"><style>
 html,body{margin:0;background:#aaa}
-.stage{position:relative;width:${sw}px;height:${sh}px;background:#E2E2DF;overflow:hidden}
+.stage{position:relative;width:${sw}px;height:${sh}px;background:${loadTokens()['color-canvas-page']};overflow:hidden}
 .mm-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:${Math.round(sw * 0.06)}px}
-.mm-wrap svg{max-width:100%;max-height:100%;height:auto}
-</style><div class="stage"><div class="mm-wrap">${fs.readFileSync(svg, 'utf8').replace(/@import url([^)]*);?/g, '')}</div></div>`);
+.mm-wrap svg{width:100%;height:100%}
+</style><div class="stage"><div class="mm-wrap">${fs.readFileSync(svg, 'utf8')}</div></div>`);
   cleanup.push(svg, pageFile);
 }
 
