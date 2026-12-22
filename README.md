@@ -150,7 +150,8 @@ For the monkey route, install the
 [chanmeng-monkey-illustrations](https://github.com/ChanMeng666/chanmeng-monkey-illustrations) skill at
 `~/.claude/skills/chanmeng-monkey-illustrations`, or install it as a Claude Code plugin
 (`/plugin install chanmeng-monkey-illustrations --marketplace ChanMeng666/chanmeng-monkey-illustrations`),
-or point `CHAN_MONKEY_SKILL` at it. Then:
+or clone that repo next to this one (`../chanmeng-monkey-illustrations`), or point
+`CHAN_MONKEY_SKILL` at it. Then:
 
 ```bash
 pip install -r ~/.claude/skills/chanmeng-monkey-illustrations/requirements.txt
@@ -162,6 +163,9 @@ Without it, `render-monkey.mjs` exits 2 and the skill falls back to the hero pla
 Text-only posts and `count.mjs` need nothing installed beyond Node. To make the skill invocable as
 `/chanmeng-linkedin-post`, expose this folder to Claude Code's skills directory (for example a junction or
 symlink at `~/.claude/skills/chanmeng-linkedin-post`).
+
+In a cloud session (Ubuntu), `bash scripts/cloud-setup.sh` does all of the above, cloning the
+monkey skill next to this repo; see "Cloud sessions" in [AGENTS.md](AGENTS.md).
 
 ## Security
 
