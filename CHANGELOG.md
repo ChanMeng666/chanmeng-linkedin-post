@@ -7,6 +7,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-22
+
+The visuals move to Chan Meng's current brand, **Atelier v3** (`ChanMeng666/data/brand.yaml`
+3.0.0), replacing the retired Caldera v2.1.1.
+
+### Changed
+- **Every rendered visual is Atelier**: warm paper (`#F8F7F2`) under a faint drafting grid, soft
+  panel cards without outlines, ink `#030303` and graphite `#6B6B6B` type, one signal orange,
+  generous corners (32px cards, 20px rows, 12px tiles), flat. Geist Bold with tight negative
+  tracking for display, Geist for body, Geist Mono for the eyebrow (now a graphite caps label
+  with a short orange tick) and data. Anton, DM Sans, JetBrains Mono, basalt, ash and the violet
+  and glare blocks are gone from the layouts.
+- `compare`: the key column is an ink card whose head is the large orange line. `stat`: the
+  number is the large orange headline. `steps`: numbered tiles, orange with an ink numeral on the
+  key step. `bars`: rounded bars, the key one orange.
+- **Hero plate** is now the brand's poster cover: oxblood, the claim in signal orange, a thin
+  orange dither field and orange selection handles (which replace the crop marks). `plate-ink`
+  still gives a dark ink plate.
+- **Quote card** (`render-card.mjs`): paper and grid, the line in Geist Bold, a graphite sub, a
+  name and stamp over a hairline, and one closing-reveal tile (the mark in orange selection
+  handles on oxblood).
+- **Mermaid theme**: paper ground, panel nodes, ink lines, Geist 500 labels. The brand classes
+  are `accent` (orange, ink label), `ink`, `tag` (chartreuse, replaces `glare`) and `surface`.
+- Monkey route: `render-monkey.mjs` asks the monkey skill for the paper ground (`--ground paper`)
+  when that skill offers it, else `ash` (one step off paper) instead of basalt. The committed
+  monkey examples are still the 2.3.0 renders on basalt: regenerating them needs the paid image
+  API.
+- `references/brand.md` and `references/visuals.md` describe Atelier; `SKILL.md` names it.
+- Agent instructions moved from `.claude/CLAUDE.md` to a tool-neutral root `AGENTS.md` (read by
+  Codex and other agents); `.claude/CLAUDE.md` now just imports it (`@../AGENTS.md`).
+
+### Added
+- **`templates/tokens.css`, one tokens file**: a verbatim copy of `ChanMeng666/dist/brand/tokens.css`.
+  `brand.css` imports it (and gives the common tokens short names), and the Node scripts read it
+  through `scripts/lib/tokens.mjs`. A `.mmd` and the Mermaid theme can name colours as
+  `var(--token)`; `render-mermaid.mjs` fills them in. No template or script hard-codes a colour.
+
+### Fixed
+- **Mermaid diagrams now actually use the brand face.** mermaid-cli injected `--cssFile` after
+  layout, so the web font never loaded and labels were set in Arial (or clipped when a fallback was
+  wider). `render-mermaid.mjs` now renders through Playwright, loads Geist before Mermaid measures
+  the labels, and warns when it can't. `@mermaid-js/mermaid-cli`, its separate Puppeteer Chrome
+  and `puppeteer-config.json` are gone; `mermaid` is a direct dependency and every route uses the
+  one Playwright Chromium.
+- `render-video.mjs`: a diagram now fills the stage, keeps its fonts, and the logo no longer shows
+  its white ground while the footer fades in.
+
 ## [2.5.0] - 2026-12-11
 
 ### Changed

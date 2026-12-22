@@ -6,7 +6,9 @@
 // Usage:
 //   node scripts/render-monkey.mjs <brief.txt> <output.png> --size portrait|wide [--from <image.png>]
 //
-// - --size portrait → 1080×1350 (LinkedIn) · wide → 1600×900 (X). Always on the basalt ground.
+// - --size portrait → 1080×1350 (LinkedIn) · wide → 1600×900 (X). On the Atelier paper ground
+//   (#F8F7F2) when the skill offers `--ground paper`; older copies of the skill only offer
+//   `ash` (#F7F6F2, one step off paper), which is used instead.
 // - --from recomposes an existing monkey visual into the other shape, so both platforms get
 //   the same picture instead of two different generations.
 // - Overwrites <output.png>; the brief is copied to <output dir>/prompts/<name>.txt.
@@ -94,6 +96,12 @@ The original brief, for reference:
 ${prompt}`;
 }
 
+// The page colour the skill swaps in after generation: Atelier paper, else the nearest it has.
+function pickGround(dir) {
+  const src = fs.readFileSync(path.join(dir, 'scripts', 'generate_image.py'), 'utf8');
+  return /["']paper["']\s*:/.test(src) ? 'paper' : 'ash';
+}
+
 // Hand the prompt over as a file so it lands in prompts/ beside the image.
 const tmp = path.join(os.tmpdir(), `monkey-brief-${process.pid}.txt`);
 fs.writeFileSync(tmp, prompt);
@@ -102,7 +110,7 @@ const cliArgs = [
   '--prompt-file', tmp,
   '--out', output,
   '--size', SIZES[args.size],
-  '--ground', 'basalt',
+  '--ground', pickGround(skill),
   '--overwrite',
 ];
 if (args.from) cliArgs.push('--edit', args.from);

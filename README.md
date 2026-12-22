@@ -63,7 +63,7 @@ work for? The content's shape picks the route, and every post leaves with one vi
 **One route uses an image model: the monkey.** The
 [chanmeng-monkey-illustrations](https://github.com/ChanMeng666/chanmeng-monkey-illustrations) skill sends
 the logo as a reference image to OpenAI `gpt-image-2`, so the head is always the real mark; the
-script swaps in the basalt ground and the brief holds it to one orange accent. The LinkedIn
+script swaps in the paper ground and the brief holds it to one orange accent. The LinkedIn
 render is recomposed into the X shape, so both platforms carry the same picture. Numbers,
 architecture and anything exact are never generated. Every other visual is drawn by code in this
 repo, repeatable and keyless. The hero plate's dither field (square pixels in ordered dither, the brand's own motif) is drawn on a canvas; Mermaid
@@ -72,8 +72,10 @@ MP4 with `scripts/render-video.mjs`, which steps the page's animations frame by 
 Chromium and pipes the frames to ffmpeg.
 
 HTML visuals render from one file at both sizes: `--size portrait` (1080×1350, LinkedIn) and
-`--size wide` (1600×900, X). Everything generated follows one design system ("Caldera": basalt
-canvas, a single orange accent, Anton and DM Sans, flat colour).
+`--size wide` (1600×900, X). Everything generated follows one design system, Chan Meng's
+"Atelier" brand v3: warm paper under a faint drafting grid, soft panel cards, ink and graphite
+type in Geist, one signal orange, flat. Its values live in one file, `templates/tokens.css`, a
+copy of the brand repo's generated tokens that every template and render script reads.
 
 | | |
 |---|---|

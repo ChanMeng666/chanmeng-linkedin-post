@@ -1,5 +1,6 @@
-// The Caldera plate motif, drawn in code — the same vocabulary as the README artwork in
-// ChanMeng666/scripts/readme-art/kit.mjs. No image model, nothing fetched.
+// The Atelier plate motif (brand v3), drawn in code — the same vocabulary as the README artwork
+// in ChanMeng666/scripts/readme-art/kit.mjs: the v2 ordered dither, kept as the texture of the
+// poster and closing plates, and the selection handles. No image model, nothing fetched.
 //
 // Include after the stage markup:  <script src="../../templates/dither.js"></script>
 //
@@ -10,13 +11,15 @@
 //       data-angle   direction the field thickens, degrees (0 = toward the right, 90 = downward).
 //                    Falls back to the CSS variable --dither-angle, then 0.
 //       data-cell    pixel pitch in --u units. Default 1 (about 10px). The lit square is 70% of it.
-//       data-color   fill. Default: the canvas's own CSS `color` (ash on an ink plate).
+//       data-color   fill. Default: the canvas's own CSS `color` (thin orange on the oxblood plate).
 //       data-max     tone at the dense edge, 0…1. Default 0.94.
 //
 //   <canvas class="furniture"></canvas>
-//     What every plate shares: a faint ruled grid and a crop mark in each corner, in the
-//     canvas's CSS `color`. Put it first inside .stage.
+//     What a plate shares: a faint drafting grid (ink at 4.5% on paper) and a selection handle,
+//     a small solid square, at each corner, in the canvas's CSS `color`. Put it first inside
+//     .stage. A paper stage already draws its grid in CSS, so give it data-grid="0" there.
 //       data-grid    grid pitch in --u units. Default 2. 0 leaves the grid out.
+//       data-handles 0 leaves the handles out. Default 1.
 //
 // Ordered dither is a pure function of position, so the same HTML always renders the same pixels.
 // window.drawPlate() redraws; the render scripts call it after resizing the stage.
@@ -75,18 +78,18 @@
     const grid = Math.round(u * parseFloat(canvas.dataset.grid ?? '2'));
     ctx.strokeStyle = css.color;
     if (grid) {
-      ctx.globalAlpha = 0.055; ctx.lineWidth = 1; ctx.beginPath();
+      ctx.globalAlpha = 0.045; ctx.lineWidth = 1; ctx.beginPath();
       for (let x = grid; x < w; x += grid) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, h); }
       for (let y = grid; y < h; y += grid) { ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); }
       ctx.stroke();
     }
-    const i = u * 1.8, arm = u * 1.1, r = w - i, b = h - i;
-    ctx.globalAlpha = 0.5; ctx.lineWidth = 1.5; ctx.beginPath();
-    ctx.moveTo(i, i + arm); ctx.lineTo(i, i); ctx.lineTo(i + arm, i);
-    ctx.moveTo(r - arm, i); ctx.lineTo(r, i); ctx.lineTo(r, i + arm);
-    ctx.moveTo(r, b - arm); ctx.lineTo(r, b); ctx.lineTo(r - arm, b);
-    ctx.moveTo(i + arm, b); ctx.lineTo(i, b); ctx.lineTo(i, b - arm);
-    ctx.stroke();
+    if (canvas.dataset.handles === '0') return;
+    // Selection handles: solid squares (8–10px at portrait scale) just inside each corner.
+    const i = u * 1.8, s = Math.max(8, Math.round(u * 0.85));
+    ctx.globalAlpha = 1; ctx.fillStyle = css.color;
+    for (const [x, y] of [[i, i], [w - i - s, i], [w - i - s, h - i - s], [i, h - i - s]]) {
+      ctx.fillRect(Math.round(x), Math.round(y), s, s);
+    }
   }
 
   window.drawPlate = () => {

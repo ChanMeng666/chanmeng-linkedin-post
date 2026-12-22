@@ -1,136 +1,166 @@
 /* =============================================================================
-   Caldera brand CSS — reusable tokens + helpers for bespoke LinkedIn visuals.
+   Atelier brand CSS (brand v3) — helpers and layouts for the post visuals.
    Link this from any HTML you author, then screenshot it with render-html.mjs:
      <link rel="stylesheet" href="../../templates/brand.css">   (path is relative
      to YOUR html file; adjust ../ depth so it resolves to templates/brand.css)
-   Canonical source: references/brand.md · D:\github_repository\ChanMeng666\data\brand.yaml
+   Every colour, face, radius and shadow comes from tokens.css, a verbatim copy of
+   ChanMeng666/dist/brand/tokens.css (generated from data/brand.yaml). Change the
+   brand there, copy the file here; never hard-code a value in this file.
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+@import url('tokens.css');
 
 :root{
-  /* palette */
-  --basalt:#E2E2DF;   /* page background — never pure white */
-  --ash:#F7F6F2;      /* card / button surface */
-  --white:#FFFFFF;    /* text on ink/orange only */
-  --ink:#070607;      /* text, headings, borders */
-  --orange:#FC5000;   /* THE accent — blocks/rules, one per unit, never small text */
-  --violet:#524AE9;   /* decorative-only */
-  --glare:#F5F28E;    /* highlight / graphic accent */
-  --muted:#5B5B59;
+  /* Short names for the semantic tokens, for bespoke layouts. */
+  --paper:var(--color-canvas-page);       /* page ground under the drafting grid — never pure white */
+  --panel:var(--color-canvas-surface);    /* soft cards */
+  --sheet:var(--color-canvas-raised);     /* a lifted sheet: frames, screenshots */
+  --ink:var(--color-ink-primary);         /* text, the dark tile, the ink column */
+  --graphite:var(--color-ink-muted);      /* the second voice: notes, stamps, eyebrows */
+  --orange:var(--color-accent-primary);   /* THE accent: a fill, a rule, or a LARGE headline */
+  --oxblood:var(--color-surface-deep);    /* the poster plate (ember duo) */
+  --chartreuse:var(--color-surface-tag);  /* a tag or highlight; never text */
+  --sand:var(--color-surface-sand);       /* warm alternate panel, photo mats */
+  --hairline:rgba(3,3,3,0.12);            /* ruleHairline: ink at 8–12% */
+  --grid-line:rgba(3,3,3,0.045);          /* draftingGrid: ink at 4.5% */
 
-  /* type */
-  --display:'Anton', Oswald, 'Bebas Neue', Impact, sans-serif;
-  --body:'DM Sans', Inter, 'Segoe UI', system-ui, sans-serif;
-  --mono:'JetBrains Mono', Consolas, ui-monospace, monospace;
+  --display:var(--font-display);
+  --body:var(--font-body-sans);
+  --mono:var(--font-mono);
+
+  /* Caldera names, kept so older output/ files still render (in the new palette). */
+  --basalt:var(--paper); --ash:var(--panel); --muted:var(--graphite); --white:var(--paper);
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
 html,body{ margin:0; padding:0; background:#aaa; font-family:var(--body); -webkit-font-smoothing:antialiased; }
 
-/* ── Stage: the basalt canvas you screenshot. Set width/height inline or via a
-      size class; flat ground, no shadows (brand rule: depth = color blocks). ── */
-.stage{ position:relative; background:var(--basalt); overflow:hidden; color:var(--ink); }
+/* ── Stage: the paper you screenshot, under the faint drafting grid. Flat: the brand's one
+      shadow (--shadow-float) is for things that float over a page, and a post image has none. ── */
+.stage{ position:relative; overflow:hidden; color:var(--ink); --u:12px;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid-line) 1px, transparent 1px),
+                   linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:calc(var(--u)*2) calc(var(--u)*2); }
 .stage.square{ width:1200px; height:1200px; }
 .stage.landscape{ width:1200px; height:628px; }   /* ~1.91:1 feed image */
 .stage.portrait{ width:1080px; height:1350px; }
 
 /* ── Helpers ── */
-.eyebrow{ display:flex; align-items:center; gap:14px; font-weight:700;
-  letter-spacing:0.16em; text-transform:uppercase; color:var(--ink); }
-.eyebrow .dot{ width:16px; height:16px; background:var(--orange); flex:none; }
-
-.display{ font-family:var(--display); font-weight:400; letter-spacing:0.02em; line-height:0.96; color:var(--ink); }
-.rule{ width:120px; height:10px; background:var(--orange); }      /* the one orange accent rule */
+.eyebrow{ display:flex; align-items:center; gap:12px; font-family:var(--mono); font-weight:500;
+  letter-spacing:0.04em; text-transform:uppercase; color:var(--graphite); }
+.tick, .eyebrow .dot{ width:24px; height:3px; background:var(--orange); flex:none; }
+.display{ font-family:var(--display); font-weight:700; letter-spacing:-0.03em; line-height:0.97; color:var(--ink); }
+.rule{ width:100%; height:1px; background:var(--hairline); }   /* hairline divider */
 .mono{ font-family:var(--mono); }
 
-/* Flat color blocks + pixel accents — the cyber-playground signature. */
+/* Flat colour blocks for bespoke layouts. Orange once per visual; tonal duos travel as pairs. */
 .block{ position:absolute; }
-.b-violet{ background:var(--violet); }
 .b-ink{ background:var(--ink); }
 .b-orange{ background:var(--orange); }
-.b-glare{ background:var(--glare); }
-.px{ position:absolute; width:18px; height:18px; }
+.b-oxblood{ background:var(--oxblood); }
+.b-panel{ background:var(--panel); }
+.b-sand{ background:var(--sand); }
 
-/* Surface card (ash on basalt, ink hairline border, big friendly radius). */
-.card{ background:var(--ash); border:2px solid var(--ink); border-radius:40px; padding:40px; }
+/* Soft card: panel on paper, no outline, generous corners. */
+.card{ background:var(--panel); border-radius:var(--radius-card); padding:var(--rhythm-card-padding); }
 
-/* Logo: bundled at templates/assets/chan-monkey-logo-black.svg. On an ink block
-   use .on-ink to flip the black art to white and drop its white bg into the ink. */
+/* Logo: bundled at templates/assets/chan-monkey-logo-black.svg (it has a white ground).
+   On paper or panel, multiply drops the ground; on an ink or oxblood plate, .on-ink flips
+   the mark to white and drops the ground into the plate. */
+.logo{ mix-blend-mode:multiply; }
 .logo.on-ink{ filter:invert(1); mix-blend-mode:screen; }
 
 /* =============================================================================
    Layout kit for templates/visuals/*.html — sizes scale off --u, so one HTML
    file renders at any stage size (render-html.mjs --size swaps the class).
+   At portrait, --u ≈ 11.5px: u*2.8 ≈ radius.card (32px), u*1.8 ≈ radius.cardSm (20px),
+   u*1.05 ≈ radius.badge (12px).
    ========================================================================== */
-.stage{ --u:12px; }
 .stage.square{ --u:12px; }
 .stage.portrait{ --u:11.5px; }                       /* LinkedIn feed, 4:5 */
 .stage.landscape{ --u:7.4px; }                       /* link-card ratio */
 .stage.wide{ width:1600px; height:900px; --u:10.5px; } /* X feed, 16:9 */
 
 .frame{ position:absolute; inset:0; padding:calc(var(--u)*8); display:flex; flex-direction:column; }
-.v-eyebrow{ display:flex; align-items:center; gap:calc(var(--u)*1.2); font-weight:700;
-  font-size:calc(var(--u)*2); letter-spacing:0.16em; text-transform:uppercase; }
-.v-eyebrow .dot{ width:calc(var(--u)*1.4); height:calc(var(--u)*1.4); background:var(--orange); flex:none; }
-.v-title{ font-family:var(--display); font-weight:400; letter-spacing:0.01em; line-height:1;
-  font-size:calc(var(--u)*7); margin:calc(var(--u)*2.4) 0 0; max-width:92%; }
-.v-rule{ width:calc(var(--u)*10); height:calc(var(--u)*0.9); background:var(--orange); margin-top:calc(var(--u)*2.6); flex:none; }
+
+/* goldEyebrow: Geist Mono caps in graphite, a short orange tick before it. */
+.v-eyebrow{ display:flex; align-items:center; gap:calc(var(--u)*1.2); font-family:var(--mono); font-weight:500;
+  font-size:calc(var(--u)*1.75); letter-spacing:0.04em; text-transform:uppercase; color:var(--graphite); }
+.v-eyebrow .tick, .v-eyebrow .dot{ width:calc(var(--u)*1.8); height:max(2px, calc(var(--u)*0.26)); background:var(--orange); flex:none; }
+
+/* Display: Geist Bold, mixed case, tight negative tracking. */
+.v-title{ font-family:var(--display); font-weight:700; letter-spacing:-0.035em; line-height:0.97;
+  font-size:calc(var(--u)*6.4); margin:calc(var(--u)*2.4) 0 0; max-width:94%; color:var(--ink); }
+.v-rule{ width:100%; height:1px; background:var(--hairline); margin-top:calc(var(--u)*3); flex:none; }
 .v-body{ flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; margin:calc(var(--u)*3) 0; }
-.v-note{ font-size:calc(var(--u)*2.3); font-weight:500; line-height:1.35; color:var(--muted); }
+.v-note{ font-size:calc(var(--u)*2.2); font-weight:400; line-height:1.4; letter-spacing:-0.005em; color:var(--graphite); }
 .v-foot{ display:flex; align-items:center; gap:calc(var(--u)*1.6); flex:none; }
-.v-foot img{ width:calc(var(--u)*5); height:calc(var(--u)*5); }
-.v-foot .name{ font-family:var(--display); font-size:calc(var(--u)*2.6); letter-spacing:0.02em; line-height:1; }
-.v-foot .stamp{ font-family:var(--mono); font-size:calc(var(--u)*1.5); margin-top:calc(var(--u)*0.5); }
-.v-foot .src{ margin-left:auto; font-family:var(--mono); font-size:calc(var(--u)*1.5); color:var(--muted); text-align:right; max-width:55%; }
+.v-foot img{ width:calc(var(--u)*4.6); height:calc(var(--u)*4.6); mix-blend-mode:multiply; }
+.v-foot .name{ font-family:var(--display); font-weight:700; font-size:calc(var(--u)*2.3); letter-spacing:-0.02em; line-height:1; }
+.v-foot .stamp{ font-family:var(--mono); font-size:calc(var(--u)*1.45); letter-spacing:-0.01em; color:var(--graphite); margin-top:calc(var(--u)*0.5); }
+.v-foot .src{ margin-left:auto; font-family:var(--mono); font-size:calc(var(--u)*1.45); letter-spacing:-0.01em; color:var(--graphite); text-align:right; max-width:55%; }
 
-/* stat — one number carries the argument */
-.stat-num{ font-family:var(--display); font-size:calc(var(--u)*30); line-height:0.9; letter-spacing:0.01em; }
-.stat-label{ font-size:calc(var(--u)*3.6); font-weight:700; line-height:1.2; margin-top:calc(var(--u)*2.4); max-width:85%; }
+/* stat — one number carries the argument, set as the large orange headline (the one accent) */
+.stat-num{ font-family:var(--display); font-weight:700; font-size:calc(var(--u)*26); line-height:0.9; letter-spacing:-0.05em; color:var(--orange); }
+.stat-label{ font-family:var(--display); font-size:calc(var(--u)*3.6); font-weight:700; line-height:1.1; letter-spacing:-0.02em; margin-top:calc(var(--u)*2.4); max-width:88%; }
+.stat-num + .v-rule{ width:calc(var(--u)*10); margin-top:calc(var(--u)*2.6); }
 
-/* compare — two columns; .is-key marks the side the post argues for */
-.cmp{ display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--u)*2.4); height:100%; }
-.cmp .col{ background:var(--ash); border:2px solid var(--ink); border-radius:calc(var(--u)*2.4); overflow:hidden; display:flex; flex-direction:column; }
-.cmp .head{ font-family:var(--display); font-size:calc(var(--u)*3.6); letter-spacing:0.02em; padding:calc(var(--u)*2) calc(var(--u)*2.6); border-bottom:2px solid var(--ink); }
-.cmp .col.is-key .head{ background:var(--ink); color:var(--white); }
-.cmp ul{ list-style:none; margin:0; padding:calc(var(--u)*1.2) calc(var(--u)*2.6); flex:1; display:flex; flex-direction:column; justify-content:space-evenly; }
-.cmp li{ font-size:calc(var(--u)*2.7); font-weight:500; line-height:1.25; padding:calc(var(--u)*1.2) 0; border-bottom:1px solid #cfcfca; }
-.cmp li:last-child{ border-bottom:0; }
+/* compare — two soft columns; .is-key marks the side the post argues for: an ink column
+   whose head is the large orange line */
+.cmp{ display:grid; grid-template-columns:1fr 1fr; gap:calc(var(--u)*1.6); height:100%; }
+.cmp .col{ background:var(--panel); border-radius:calc(var(--u)*2.8); overflow:hidden; display:flex; flex-direction:column; }
+.cmp .head{ font-family:var(--display); font-weight:700; font-size:calc(var(--u)*3.6); letter-spacing:-0.03em; line-height:1;
+  padding:calc(var(--u)*2.6) calc(var(--u)*2.6) calc(var(--u)*1.4); }
+.cmp .col.is-key{ background:var(--ink); color:var(--paper); }
+.cmp .col.is-key .head{ color:var(--orange); }
+.cmp ul{ list-style:none; margin:0; padding:calc(var(--u)*0.6) calc(var(--u)*2.6) calc(var(--u)*1.6); flex:1; display:flex; flex-direction:column; justify-content:space-evenly; }
+.cmp li{ font-size:calc(var(--u)*2.5); font-weight:500; line-height:1.25; letter-spacing:-0.01em; padding:calc(var(--u)*1.2) 0; border-top:1px solid var(--hairline); }
+.cmp .is-key li{ border-top-color:rgba(248,247,242,0.18); }
 
 /* steps — a short ordered sequence; mark the one that matters with .is-key */
-.steps{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:calc(var(--u)*1.6); }
-.steps li{ display:flex; align-items:center; gap:calc(var(--u)*2.4); background:var(--ash); border:2px solid var(--ink);
-  border-radius:calc(var(--u)*2); padding:calc(var(--u)*1.6) calc(var(--u)*2.4); }
-.steps .n{ font-family:var(--display); font-size:calc(var(--u)*4.4); line-height:1; width:calc(var(--u)*6); height:calc(var(--u)*6);
-  display:flex; align-items:center; justify-content:center; background:var(--ink); color:var(--white); flex:none; }
-.steps .is-key .n{ background:var(--orange); }
-.steps b{ display:block; font-size:calc(var(--u)*2.9); font-weight:700; line-height:1.2; }
-.steps span{ display:block; font-size:calc(var(--u)*2.2); font-weight:500; line-height:1.3; color:var(--muted); margin-top:calc(var(--u)*0.4); }
+.steps{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:calc(var(--u)*1.2); }
+.steps li{ display:flex; align-items:center; gap:calc(var(--u)*2.2); background:var(--panel);
+  border-radius:calc(var(--u)*1.8); padding:calc(var(--u)*1.6) calc(var(--u)*2.2); }
+.steps .n{ font-family:var(--display); font-weight:700; font-size:calc(var(--u)*3.2); letter-spacing:-0.03em; line-height:1;
+  width:calc(var(--u)*5.6); height:calc(var(--u)*5.6); border-radius:calc(var(--u)*1.05);
+  display:flex; align-items:center; justify-content:center; background:var(--ink); color:var(--paper); flex:none; }
+.steps .is-key .n{ background:var(--orange); color:var(--ink); }   /* label on orange is ink */
+.steps b{ display:block; font-family:var(--display); font-size:calc(var(--u)*2.8); font-weight:700; letter-spacing:-0.02em; line-height:1.15; }
+.steps span{ display:block; font-size:calc(var(--u)*2.1); font-weight:400; line-height:1.35; color:var(--graphite); margin-top:calc(var(--u)*0.4); }
 
 /* bars — a few numbers side by side; set each width with style="--v:<0-100>" */
 .bars{ display:flex; flex-direction:column; gap:calc(var(--u)*2.2); }
 .bars .row{ display:grid; grid-template-columns:calc(var(--u)*22) 1fr; align-items:center; gap:calc(var(--u)*2); }
-.bars .lab{ font-size:calc(var(--u)*2.5); font-weight:700; line-height:1.2; }
+.bars .lab{ font-size:calc(var(--u)*2.4); font-weight:500; line-height:1.2; letter-spacing:-0.01em; }
 .bars .track{ display:flex; align-items:center; gap:calc(var(--u)*1.4); }
-.bars .bar{ height:calc(var(--u)*5.4); width:calc(var(--v) * 0.82%); min-width:calc(var(--u)*0.8); background:var(--ink); }
+.bars .bar{ height:calc(var(--u)*5.4); width:calc(var(--v) * 0.8%); min-width:calc(var(--u)*0.8); background:var(--ink); border-radius:calc(var(--u)*0.6); }
 .bars .is-key .bar{ background:var(--orange); }
-.bars .val{ font-family:var(--display); font-size:calc(var(--u)*3.6); line-height:1; white-space:nowrap; }
+.bars .val{ font-family:var(--display); font-weight:700; font-size:calc(var(--u)*3.4); letter-spacing:-0.03em; line-height:1; white-space:nowrap; }
 .stage.wide .frame{ padding:calc(var(--u)*5.5) calc(var(--u)*8); }
 .stage.wide .v-body{ margin:calc(var(--u)*2.4) 0; }
-.v-foot img{ mix-blend-mode:multiply; }   /* drops the logo's white ground into the basalt */
 
-/* ── Plate furniture and the dither field (templates/dither.js draws into these canvases).
-      The brand's own motif, as in the README artwork: an ink plate, a faint ruled grid, a crop
-      mark in each corner, a field of square pixels in ordered dither, one orange pixel. ── */
-.stage.plate-ink{ background:var(--ink); color:var(--ash); }
-.stage.plate-ink .v-title, .stage.plate-ink .v-eyebrow{ color:var(--ash); }
-.stage.plate-ink .v-foot img{ mix-blend-mode:screen; filter:invert(1); }
-.stage.plate-ink .v-foot .name{ font-family:var(--mono); font-size:calc(var(--u)*1.7); letter-spacing:0.28em; text-transform:uppercase; }
+/* ── Plates and the dither field (templates/dither.js draws into these canvases).
+      plate-deep is the poster cover: an oxblood plate, the claim in signal orange, a field of
+      square pixels in ordered dither (orange, thin), orange selection handles at the corners.
+      plate-ink is the dark plate: ink ground, paper type, a paper dither. ── */
+.stage.plate-deep, .stage.plate-ink{ background-image:none; }
+.stage.plate-deep{ background-color:var(--oxblood); color:var(--paper); }
+.stage.plate-ink{ background-color:var(--ink); color:var(--paper); }
+.stage.plate-deep .v-eyebrow, .stage.plate-ink .v-eyebrow{ color:var(--paper); opacity:0.85; }
+.stage.plate-deep .v-title{ color:var(--orange); }   /* onDeep: large type only */
+.stage.plate-ink .v-title{ color:var(--paper); }
+.stage.plate-deep .v-foot img, .stage.plate-ink .v-foot img{ mix-blend-mode:screen; filter:invert(1); }
+.stage.plate-deep .v-foot .name, .stage.plate-ink .v-foot .name{ font-family:var(--mono); font-weight:500; font-size:calc(var(--u)*1.7); letter-spacing:0.04em; text-transform:uppercase; }
+.stage.plate-deep canvas.furniture{ color:var(--orange); }
+.stage.plate-deep canvas.dither{ color:rgba(252,80,0,0.42); }
+.stage.plate-ink canvas.dither{ color:rgba(248,247,242,0.85); }
 canvas.furniture{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 canvas.dither{ display:block; }
-.stop{ display:inline-block; width:0.14em; height:0.14em; margin-left:0.05em; background:var(--orange); }
+.stop{ display:inline-block; width:0.14em; height:0.14em; margin-left:0.04em; background:var(--orange); }
 
 /* hero — the cover plate: title on the left, the field thickening away from it */
-.hero .v-title{ font-size:calc(var(--u)*9.5); line-height:0.98; max-width:none; margin-top:calc(var(--u)*3); }
+.hero .v-title{ font-size:calc(var(--u)*8.6); line-height:0.97; letter-spacing:-0.04em; max-width:none; margin-top:calc(var(--u)*3); }
 .hero .v-body{ display:none; }
 .hero .v-foot{ margin-top:auto; }
 .hero-field{ position:absolute; top:0; right:0; width:40%; height:100%; --dither-angle:0; }
@@ -141,18 +171,20 @@ canvas.dither{ display:block; }
 /* =============================================================================
    Motion — applies only when render-video.mjs adds .motion to the stage, so the
    still PNG is always the finished frame. Everything enters once, in reading
-   order, then holds. Flat moves only: fade, rise, grow.
+   order, then holds. Flat moves only: fade, rise, grow. Easing: easing.reveal.
    ========================================================================== */
 @keyframes v-rise{ from{ opacity:0; transform:translateY(calc(var(--u)*2.4)); } to{ opacity:1; transform:none; } }
 @keyframes v-fade{ from{ opacity:0; } to{ opacity:1; } }
 @keyframes v-grow-x{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
 
 .stage.motion .v-eyebrow{ animation:v-fade .4s both; }
-.stage.motion .v-title{ animation:v-rise .6s .15s cubic-bezier(.2,.7,.2,1) both; }
-.stage.motion .v-rule{ transform-origin:left; animation:v-grow-x .5s .55s cubic-bezier(.2,.7,.2,1) both; }
-.stage.motion .v-foot{ animation:v-fade .5s .3s both; }
+.stage.motion .v-title{ animation:v-rise .6s .15s var(--easing-reveal) both; }
+.stage.motion .v-rule{ transform-origin:left; animation:v-grow-x .5s .55s var(--easing-reveal) both; }
+/* Fade the footer's children, not the footer: an animated opacity on the parent would isolate it
+   and the logo's blend mode would show its white ground. */
+.stage.motion .v-foot > *{ animation:v-fade .5s .3s both; }
 
-.stage.motion .stat-num{ animation:v-rise .7s .2s cubic-bezier(.2,.7,.2,1) both; }
+.stage.motion .stat-num{ animation:v-rise .7s .2s var(--easing-reveal) both; }
 .stage.motion .stat-label{ animation:v-rise .5s 1.1s both; }
 .stage.motion .v-note{ animation:v-fade .6s 1.6s both; }
 
@@ -164,9 +196,8 @@ canvas.dither{ display:block; }
 .stage.motion .steps li{ animation:v-rise .5s both; animation-delay:calc(.9s + var(--i,0) * .55s); }
 
 .stage.motion .bars .lab{ animation:v-fade .4s both; animation-delay:calc(.8s + var(--i,0) * .45s); }
-.stage.motion .bars .bar{ transform-origin:left; animation:v-grow-x .8s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(.9s + var(--i,0) * .45s); }
+.stage.motion .bars .bar{ transform-origin:left; animation:v-grow-x .8s var(--easing-reveal) both; animation-delay:calc(.9s + var(--i,0) * .45s); }
 .stage.motion .bars .val{ animation:v-fade .4s both; animation-delay:calc(1.5s + var(--i,0) * .45s); }
 
 .stage.motion .hero-field{ animation:v-fade .9s .9s both; }
 .stage.motion .stop{ animation:v-fade .2s 1.5s both; }
-

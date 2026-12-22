@@ -1,6 +1,6 @@
 {
   "name": "chanmeng-linkedin-post",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "private": true,
   "type": "module",
   "description": "Claude Code skill: turn an idea into a post for LinkedIn and X, in a studied voice, with a visual for every post: Mermaid or HTML-rendered when the content has a shape, otherwise a hand-drawn brand-monkey illustration.",
@@ -14,7 +14,7 @@
     "render:monkey": "node scripts/render-monkey.mjs"
   },
   "dependencies": {
-    "@mermaid-js/mermaid-cli": "^11.14.0",
+    "mermaid": "^11.17.2",
     "playwright": "^1.49.0"
   }
 }
